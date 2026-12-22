@@ -1,7 +1,7 @@
 import Head from 'next/head'
-import { ArticleJsonLd } from 'next-seo'
 import Blogpost from '../../layouts/Blogpost'
 import ErrorMessage from '../../components/ErrorMessage'
+import { getArticleJsonLd } from '../../lib/json-ld'
 import {
   getPostBySlug,
   getAllPosts,
@@ -15,7 +15,7 @@ function Post(props) {
 
   const title = `${props.title} // Michel Rodrigues`
   const description = props.description || ''
-  const url = `https://michelrodrigues.net/${props.slug}`
+  const url = `https://michelrodrigues.net/blog/${props.slug}`
   const date = new Date(props.date).toISOString()
   const image = props.image
     ? `https://michelrodrigues.net${props.image}`
@@ -34,18 +34,16 @@ function Post(props) {
         {props.canonical_url && (
           <link rel="canonical" href={props.canonical_url} />
         )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              getArticleJsonLd({ title, description, url, image, date })
+            ),
+          }}
+          key="article-jsonld"
+        />
       </Head>
-
-      <ArticleJsonLd
-        authorName="Michel Rodrigues"
-        type="Blog"
-        url={url}
-        title={title}
-        images={[image]}
-        datePublished={date}
-        dateModified={date}
-        description={props.description}
-      />
 
       <div dangerouslySetInnerHTML={{ __html: props.content }} />
     </>

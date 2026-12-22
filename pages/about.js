@@ -32,6 +32,7 @@ function About(props) {
             src="/static/images/michel.jpg"
             width="380"
             height="380"
+            style={{ height: 'auto' }}
             priority
           />
         </Section>

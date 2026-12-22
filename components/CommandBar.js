@@ -12,7 +12,7 @@ import {
   KBarSearch,
   KBarResults,
 } from 'kbar'
-import Lottie from 'lottie-react'
+import { Lottie } from 'lottie-react'
 import copyLinkIcon from '../public/static/icons/copy-link.json'
 import emailIcon from '../public/static/icons/email.json'
 import sourceIcon from '../public/static/icons/source.json'
@@ -37,7 +37,7 @@ export default function CommandBar(props) {
     setShowToast(true)
   }
 
-  const iconSize = { width: 24, height: 24 }
+  const iconSize = { width: 24, height: 24, overflow: 'visible' }
 
   const actions = [
     {
@@ -51,7 +51,7 @@ export default function CommandBar(props) {
         <Lottie
           lottieRef={copyLinkRef}
           style={iconSize}
-          animationData={copyLinkIcon}
+          src={copyLinkIcon}
           loop={false}
           autoplay={false}
         />
@@ -68,7 +68,7 @@ export default function CommandBar(props) {
         <Lottie
           lottieRef={emailRef}
           style={iconSize}
-          animationData={emailIcon}
+          src={emailIcon}
           loop={false}
           autoplay={false}
         />
@@ -89,7 +89,7 @@ export default function CommandBar(props) {
         <Lottie
           lottieRef={sourceRef}
           style={iconSize}
-          animationData={sourceIcon}
+          src={sourceIcon}
           loop={false}
           autoplay={false}
         />
@@ -106,7 +106,7 @@ export default function CommandBar(props) {
         <Lottie
           lottieRef={homeRef}
           style={iconSize}
-          animationData={homeIcon}
+          src={homeIcon}
           loop={false}
           autoplay={false}
         />
@@ -123,7 +123,7 @@ export default function CommandBar(props) {
         <Lottie
           lottieRef={aboutRef}
           style={iconSize}
-          animationData={aboutIcon}
+          src={aboutIcon}
           loop={false}
           autoplay={false}
         />
@@ -135,12 +135,12 @@ export default function CommandBar(props) {
       shortcut: ['g', 'b'],
       keywords: 'go-articles',
       section: 'Ir para',
-      perform: () => router.push('/articles'),
+      perform: () => router.push('/blog'),
       icon: (
         <Lottie
           lottieRef={articlesRef}
           style={iconSize}
-          animationData={articlesIcon}
+          src={articlesIcon}
           loop={false}
           autoplay={false}
         />
@@ -157,7 +157,7 @@ export default function CommandBar(props) {
         <Lottie
           lottieRef={projectsRef}
           style={iconSize}
-          animationData={projectsIcon}
+          src={projectsIcon}
           loop={false}
           autoplay={false}
         />
@@ -171,7 +171,7 @@ export default function CommandBar(props) {
         <KBarPortal>
           <Positioner>
             <Animator>
-              <Search placeholder="Digite um comando ou pesquise…" />
+              <Search defaultPlaceholder="Digite um comando ou pesquise…" />
               <RenderResults />
             </Animator>
           </Positioner>

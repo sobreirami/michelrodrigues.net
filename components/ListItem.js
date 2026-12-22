@@ -7,8 +7,7 @@ import BlogDate from './BlogDate'
 export default function ListItem(props) {
   return (
     <ArticleItem>
-      <Link href={props.href} passHref>
-        <Anchor>
+      <Anchor as={Link} href={props.href}>
           <Animation index={props.index}>
             <Title>{props.title}</Title>
             <Date>
@@ -16,7 +15,6 @@ export default function ListItem(props) {
             </Date>
           </Animation>
         </Anchor>
-      </Link>
     </ArticleItem>
   )
 }

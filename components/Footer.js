@@ -41,12 +41,10 @@ export default function Footer() {
     }
 
     return (
-      <Link key={index} href={link.url} passHref>
-        <Anchor>
-          <Title>{link.title}</Title>
-          <Icon className={link.icon} />
-        </Anchor>
-      </Link>
+      <Anchor key={index} as={Link} href={link.url}>
+        <Title>{link.title}</Title>
+        <Icon className={link.icon} />
+      </Anchor>
     )
   }
 

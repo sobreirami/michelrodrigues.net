@@ -1,7 +1,7 @@
 import { styled } from '../stitches.config'
 import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import Lottie from 'lottie-react'
+import { Lottie } from 'lottie-react'
 
 export default function FeaturedProject(props) {
   const { project } = props
@@ -19,8 +19,13 @@ export default function FeaturedProject(props) {
       <Animation index={props.index}>
         <Lottie
           lottieRef={iconRef}
-          style={{ width: 24, height: 24, marginBottom: 10 }}
-          animationData={icon}
+          style={{
+            width: 24,
+            height: 24,
+            marginBottom: 10,
+            overflow: 'visible',
+          }}
+          src={icon}
           loop={false}
           autoplay={false}
         />

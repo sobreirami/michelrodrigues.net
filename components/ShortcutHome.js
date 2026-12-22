@@ -1,14 +1,10 @@
-import { useState, useEffect } from 'react'
 import { useKBar } from 'kbar'
 import { ButtonPrimary } from '../components/ButtonPrimary'
+import useMounted from '../lib/use-mounted'
 
 export default function ShortcutHome() {
   const { query } = useKBar()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMounted()
 
   if (mounted) {
     const isMac = /(Mac)/i.test(navigator.userAgent)

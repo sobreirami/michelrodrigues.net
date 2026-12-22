@@ -2,9 +2,9 @@ import { styled } from '../stitches.config'
 import { useState, useRef, forwardRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { motion, AnimateSharedLayout } from 'framer-motion'
+import { motion, LayoutGroup } from 'framer-motion'
 import { useKBar } from 'kbar'
-import Lottie from 'lottie-react'
+import { Lottie } from 'lottie-react'
 import homeIcon from '../public/static/icons/home.json'
 import { Box } from './Box'
 
@@ -22,21 +22,19 @@ export default function Navbar() {
   const { query } = useKBar()
 
   return (
-    <AnimateSharedLayout>
+    <LayoutGroup>
       <Header>
-        <Link href="/" passHref>
-          <ButtonLogo as="a">
-            <Animation icon={homeRef}>
-              <Lottie
-                lottieRef={homeRef}
-                style={{ width: 24, height: 24 }}
-                animationData={homeIcon}
-                loop={false}
-                autoplay={false}
-              />
-            </Animation>
-          </ButtonLogo>
-        </Link>
+        <ButtonLogo as={Link} href="/">
+          <Animation icon={homeRef}>
+            <Lottie
+              lottieRef={homeRef}
+              style={{ width: 24, height: 24, overflow: 'visible' }}
+              src={homeIcon}
+              loop={false}
+              autoplay={false}
+            />
+          </Animation>
+        </ButtonLogo>
 
         <Nav>
           <List>
@@ -46,8 +44,7 @@ export default function Navbar() {
 
               return (
                 <li key={page.path.toString()}>
-                  <Link href={path} passHref>
-                    <Anchor>
+                  <Anchor as={Link} href={path}>
                       <NavContainer
                         onHoverStart={() => setHovered(page)}
                         onHoverEnd={() => setHovered('')}
@@ -71,7 +68,6 @@ export default function Navbar() {
                         {page.name}
                       </NavContainer>
                     </Anchor>
-                  </Link>
                 </li>
               )
             })}
@@ -90,7 +86,7 @@ export default function Navbar() {
           </ButtonHeader>
         </Aside>
       </Header>
-    </AnimateSharedLayout>
+    </LayoutGroup>
   )
 }
 

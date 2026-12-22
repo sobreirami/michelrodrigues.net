@@ -1,12 +1,8 @@
-import { useState, useEffect } from 'react'
 import { ButtonPrimary } from '../components/ButtonPrimary'
+import useMounted from '../lib/use-mounted'
 
 export default function ShortcutError() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMounted()
 
   if (mounted) {
     const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent)

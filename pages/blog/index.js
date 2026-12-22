@@ -6,7 +6,7 @@ import { getAllPosts, getPostBySlug } from '../../lib/blog'
 import ListItem from '../../components/ListItem'
 import FeaturedArticle from '../../components/FeaturedArticle'
 import { ListGroup } from '../../components/ListGroup'
-import { AnimateSharedLayout } from 'framer-motion'
+import { LayoutGroup } from 'framer-motion'
 
 export async function getStaticProps() {
   const allPosts = getAllPosts(['date', 'skip', 'slug', 'title'])
@@ -91,7 +91,7 @@ function Blog(props) {
         />
       </Head>
 
-      <AnimateSharedLayout>
+      <LayoutGroup>
         <p dangerouslySetInnerHTML={{ __html: description }} />
 
         {props.featuredPosts.length && (
@@ -103,7 +103,7 @@ function Blog(props) {
 
         <h2>Todos</h2>
         <ListGroup>{renderAll()}</ListGroup>
-      </AnimateSharedLayout>
+      </LayoutGroup>
     </>
   )
 }

@@ -32,13 +32,13 @@ cd michelrodrigues.net
 3. Install all dependencies:
 
 ```sh
-npm install
+yarn install
 ```
 
 4. Run locally:
 
 ```sh
-npm run dev
+yarn dev
 ```
 
 ## File structure
