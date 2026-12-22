@@ -11,7 +11,7 @@ export async function getStaticProps() {
   return {
     props: {
       title: 'Michel Rodrigues',
-      description: 'Front Software Engineer',
+      description: 'Senior Software Engineer & Tech Lead',
       image: '/static/images/michel-bw.jpg',
     },
   }

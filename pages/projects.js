@@ -21,7 +21,7 @@ export async function getStaticProps() {
 
 function Projects(props) {
   const renderFeatured = () => {
-    const featured = ['Simplus Pay']
+    const featured = ['Abelhas do Brasil', 'Colmeia Feliz', 'Simplus Pay']
 
     return items
       .map(item => {
@@ -104,6 +104,22 @@ function ProjectItem(props) {
       <a href={project.url} target="_blank">
         {project.title}
       </a>
+      {project.playStoreUrl && (
+        <>
+          {' • '}
+          <a href={project.playStoreUrl} target="_blank">
+            Google Play
+          </a>
+        </>
+      )}
+      {project.githubUrl && (
+        <>
+          {' • '}
+          <a href={project.githubUrl} target="_blank">
+            GitHub
+          </a>
+        </>
+      )}
     </li>
   )
 }

@@ -1,5 +1,32 @@
 const items = [
   {
+    year: '2026',
+    projects: [
+      {
+        title: 'Abelhas do Brasil',
+        description: 'Guia gratuito das abelhas sem ferrão nativas',
+        url: 'https://asfabelhasdobrasil.com.br/',
+        playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.sobreirami.asfabelhasdobrasil',
+        githubUrl: 'https://github.com/sobreirami/asf-abelhas-do-brasil',
+        active: true,
+        icon: 'projects',
+        stats: 'Google Play',
+      },
+      {
+        title: 'Colmeia Feliz',
+        description: 'Jogo infantil de apicultura para Android',
+        url: 'https://colmeiafeliz.com.br/',
+        playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.colmeiafeliz.app',
+        githubUrl: 'https://github.com/sobreirami/colmeia-feliz',
+        active: true,
+        icon: 'projects',
+        stats: 'Google Play',
+      },
+    ],
+  },
+  {
     year: '2023',
     projects: [
       {

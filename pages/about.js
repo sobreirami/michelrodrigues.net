@@ -48,20 +48,15 @@ function About(props) {
             <strong>PHP e Javascript</strong>.
           </Paragraph>
           <Paragraph>
-            Trabalho principalmente com desenvolvimento web e mobile, utilizando
-            stacks como{' '}
-            <strong>React, React Native, Next.js e serviços GCP</strong>. Minha
-            missão é proporcionar soluções front-end que sejam{' '}
-            <strong>intuitivas, acessíveis e de alto desempenho</strong>.
+            Com mais de <strong>14 anos de experiência</strong>, atuo como
+            Senior Software Engineer e Tech Lead especializado em{' '}
+            <strong>front-end web e mobile</strong>, com React, React Native,
+            Vue, Next.js e serviços em AWS e GCP.
           </Paragraph>
           <Paragraph>
-            Busco constantemente
-            <strong>
-              {' '}
-              ampliar meus conhecimento e compartilhar o que aprendi durante
-              minha jornadas
-            </strong>
-            .
+            Já liderei squads, escalei design systems e defini arquiteturas.
+            Minha missão é entregar soluções{' '}
+            <strong>intuitivas, acessíveis e de alto desempenho</strong>.
           </Paragraph>
         </Section>
       </Container>
@@ -102,6 +97,13 @@ function About(props) {
             <span> • </span>
             <span>{getDuration(item.startDate, item.endDate)}</span>
           </p>
+          {item.highlights && (
+            <ul>
+              {item.highlights.map(highlight => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          )}
         </div>
       )
     })
